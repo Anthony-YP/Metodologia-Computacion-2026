@@ -1,0 +1,26 @@
+Caso B: B27
+Titulo: Control de Tráfico Vehicular usando Aprendizaje Multi-Agente
+Descripción:Red de agentes de IA coordinados en intersecciones urbanas que ajustan la
+duración semafórica minimizando el tiempo total de espera.
+Justificación: Simulación en SUMO con datos de flujo vehicular real de 
+ciudades medianas.
+Cadena de búsqueda:
+("traffic signal control" OR "traffic light control") 
+AND ("multi-agent reinforcement learning" OR "multi-agent system" OR MARL)
+------------------------------------------------------------------------------------
+Pregunta de investigación tecnológica: ¿Cómo influye la implementación de un sistema 
+de control de tráfico vehicular basado en aprendizaje multi-agente en 
+la reducción del tiempo total de espera de los vehículos en intersecciones 
+urbanas, mediante simulaciones en SUMO utilizando datos reales de flujo vehicular?
+
+-----------------------------------------------------------------------------------
+Descomposición en los cinco elementos PICOC:
+Elemento	| En el caso B27						| Términos para la búsqueda
+Población	| Vehículos en intersecciones urbanas de ciudades medianas.	| vehicle*, traffic, urban intersection*
+Intervención	| Control semafórico mediante aprendizaje multi-agente.		| "multi-agent reinforcement learning", "traffic signal control"
+Comparación	| Sistemas tradicionales de semáforos con tiempos fijos.	| "fixed-time traffic signal*", "traditional traffic control"
+Resultados	| Reducción del tiempo de espera y optimización del flujo vehicular.	|"waiting time", "delay reduction", "traffic efficiency"
+Contexto	| Simulación en SUMO con datos reales de flujo vehicular.	| SUMO, simulation, "real traffic data"
+
+
+

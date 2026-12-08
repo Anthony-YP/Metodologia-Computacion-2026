@@ -1,0 +1,646 @@
+% =====================================================================
+%  ENTREGABLE — Taller de RSL, Caso B27 (trabajo individual)
+%  Control de Tráfico Vehicular usando Aprendizaje Multi-Agente
+%  (basado en la plantilla del docente: entregable_B22_plantilla.tex)
+%
+%  INSTRUCCIONES
+%   1. Reemplace todo texto en [rojo] (comando \completar{...}).
+%   2. Los números se escriben solo en la sección "DATOS" de abajo: la
+%      plantilla calcula exportados, importados, únicos y totales del cribado.
+%   3. Las capturas (ResultadosLensORG.png, ResultadosScopus.png,
+%      Mendeley.png, Rayyan_cribado.png) van en la misma carpeta que este .tex.
+%   4. Compile con pdfLaTeX y entregue el PDF + B27-Unicos.ris en el EVA.
+%  Trabajo individual: un solo revisor, por eso no se calcula kappa.
+% =====================================================================
+\documentclass[aspectratio=169,10pt,xcolor=table]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-noshorthands,es-nodecimaldot,es-tabla]{babel}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{amsmath,amssymb}
+\usepackage{pifont}
+\usepackage{tikz}
+\usetikzlibrary{babel,arrows.meta,positioning,calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% =====================================================================
+%  DATOS  (edite solo esta sección y los textos en rojo)
+% =====================================================================
+\newcommand{\equipo}{Anthony Yaguana}
+% --- Paso 3: resultados por fuente ---
+\newcommand{\nombreFuenteA}{Lens.org}
+\newcommand{\nombreFuenteB}{Scopus}
+\newcommand{\nFuenteAvUno}{1498}  % Lens.org, cadena v1 sin filtros
+\newcommand{\nFuenteAvDos}{1055}  % Lens.org, v2: años + tipo + acceso abierto
+\newcommand{\nFuenteA}{332}       % Lens.org, v2 final (+ editor): exportados
+\newcommand{\nFuenteB}{134}       % Scopus, v2: exportados
+% --- Paso 4: Mendeley ---
+\newcommand{\nImportLens}{275}    % registros de Lens que Mendeley sí importó
+\newcommand{\nDuplicados}{16}     % duplicados combinados en Mendeley
+% --- Paso 5: Rayyan ---
+\newcommand{\nDupRayyan}{1}       % duplicado adicional eliminado en Rayyan
+\newcommand{\nIncluidos}{14}
+\newcommand{\nTalvez}{2}
+\newcommand{\nExcluidos}{14}
+% =====================================================================
+
+% ---------- Cálculos automáticos (no editar) ----------
+\pgfmathtruncatemacro{\nExportados}{\nFuenteA+\nFuenteB}
+\pgfmathtruncatemacro{\nNoImport}{\nFuenteA-\nImportLens}
+\pgfmathtruncatemacro{\nImportados}{\nImportLens+\nFuenteB}
+\pgfmathtruncatemacro{\nUnicos}{\nImportados-\nDuplicados}
+\pgfmathtruncatemacro{\nCribables}{\nUnicos-\nDupRayyan}
+\pgfmathtruncatemacro{\nSoloLens}{\nImportLens-\nDuplicados}
+\pgfmathtruncatemacro{\nSoloScopus}{\nFuenteB-\nDuplicados}
+\pgfmathtruncatemacro{\nSolapeReal}{\nDuplicados+\nDupRayyan}
+\pgfmathtruncatemacro{\nCribados}{\nIncluidos+\nTalvez+\nExcluidos}
+\newcommand{\graficoCribado}{%
+  \begin{tikzpicture}
+    \begin{axis}[
+        xbar, width=6.2cm, height=3.4cm, bar width=10pt,
+        xmin=0, ytick={1,2,3},
+        yticklabels={Exclude,Maybe,Include},
+        yticklabel style={font=\scriptsize}, xticklabel style={font=\tiny},
+        point meta=x, nodes near coords,
+        every node near coord/.append style={font=\tiny},
+        axis x line*=bottom, axis y line*=left, enlarge y limits=0.25,
+        enlarge x limits={upper,value=0.15}]
+      \addplot[fill=uBlue!70,draw=uBlue] coordinates {
+        (\nExcluidos,1) (\nTalvez,2) (\nIncluidos,3)};
+    \end{axis}
+  \end{tikzpicture}}
+
+% ---------- Tema ----------
+\usetheme{Madrid}
+\definecolor{uBlue}{RGB}{0,56,110}
+\definecolor{uLight}{RGB}{66,133,196}
+\definecolor{uOrange}{RGB}{230,126,34}
+\definecolor{uGreen}{RGB}{39,150,96}
+\definecolor{uRed}{RGB}{192,57,43}
+\definecolor{uTeal}{RGB}{22,140,150}
+\definecolor{uGray}{RGB}{110,110,110}
+\definecolor{mendeley}{RGB}{156,28,34}
+\setbeamercolor{structure}{fg=uBlue}
+\setbeamercolor{palette primary}{bg=uBlue,fg=white}
+\setbeamercolor{palette secondary}{bg=uLight,fg=white}
+\setbeamercolor{palette tertiary}{bg=uBlue!85!black,fg=white}
+\setbeamercolor{frametitle}{bg=uBlue,fg=white}
+\setbeamercolor{title}{bg=uBlue,fg=white}
+\setbeamercolor{block title}{bg=uBlue,fg=white}
+\setbeamercolor{block body}{bg=uBlue!6}
+\setbeamercolor{block title example}{bg=uGreen,fg=white}
+\setbeamercolor{block body example}{bg=uGreen!8}
+\setbeamercolor{block title alerted}{bg=uOrange,fg=white}
+\setbeamercolor{block body alerted}{bg=uOrange!8}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+
+% ---------- Comandos de la plantilla ----------
+\newcommand{\completar}[1]{\textcolor{uRed}{[#1]}}
+\newcommand{\cadena}[1]{{\ttfamily\scriptsize\raggedright #1\par}}
+\newcommand{\cadenachica}[1]{{\ttfamily\tiny\raggedright #1\par}}
+% Marco para capturas de pantalla
+\newcommand{\captura}[2]{%
+  \begin{tikzpicture}
+    \pgfmathsetlengthmacro{\capw}{#1cm-0.4cm}
+    \draw[uGray,dashed,thick,fill=uGray!5,rounded corners=3pt] (0,0) rectangle (#1,#1*0.56);
+    \node[font=\scriptsize,text=uGray,align=center,text width=\capw] at (#1/2,#1*0.28)
+      {\ding{51}\ Captura: #2\\[2pt]\tiny (reemplace este recuadro por \texttt{\textbackslash includegraphics})};
+  \end{tikzpicture}}
+
+\title[Entregable Taller RSL — B27]{Taller de RSL — Caso B27}
+\subtitle{Control de Tráfico Vehicular usando Aprendizaje Multi-Agente}
+\author[\equipo]{\equipo}
+\institute[UNL]{Metodología de la Investigación — Carrera de Computación\\Universidad Nacional de Loja}
+\date{07/12/2026}
+
+% =====================================================================
+\begin{document}
+% =====================================================================
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{Modalidad y roles}
+  \footnotesize
+  \renewcommand{\arraystretch}{1.5}
+  \begin{tabularx}{\textwidth}{>{\bfseries}p{3.2cm} p{4.2cm} X}
+    \toprule
+    Rol & Responsable & Responsabilidad\\
+    \midrule
+    Coordinador & Anthony Yaguana & Tiempo, plantilla y coherencia del entregable\\
+    Buscador & Anthony Yaguana & Cadenas, ejecución y registro de la búsqueda\\
+    Gestor de referencias & Anthony Yaguana & Mendeley, duplicados y archivo RIS\\
+    Revisor (único) & Anthony Yaguana & Cribado de título y resumen en Rayyan\\
+    \bottomrule
+  \end{tabularx}
+
+  \vspace{8pt}
+  \begin{alertblock}{Trabajo individual}
+    El taller se realizó de forma individual: todos los roles los asumió un solo estudiante.
+    Con un único revisor no hay cribado ciego entre pares ni se puede calcular el kappa de
+    Cohen (sección 5).
+  \end{alertblock}
+\end{frame}
+
+% =====================================================================
+%  SECCIÓN 1
+% =====================================================================
+\section{1. PICOC y preguntas}
+
+\begin{frame}{1. PICOC del caso B27}
+  \footnotesize
+  \renewcommand{\arraystretch}{1.45}
+  \begin{tabularx}{\textwidth}{>{\bfseries\color{uBlue}}p{2.4cm} X X}
+    \toprule
+    Elemento & Descripción en el caso B27 & Términos en inglés para la búsqueda\\
+    \midrule
+    Población (P)    & Vehículos que circulan por intersecciones urbanas semaforizadas de ciudades medianas.
+                     & vehicle*, traffic, ``urban intersection*'', ``signalized intersection*''\\
+    Intervención (I) & Control semafórico mediante aprendizaje multi-agente: agentes de IA coordinados que ajustan la duración de las fases.
+                     & ``multi-agent reinforcement learning'', MARL, ``multi-agent system*'', ``traffic signal control''\\
+    Comparación (C)  & Semáforos tradicionales de tiempos fijos.
+                     & ``fixed-time traffic signal*'', ``traditional traffic control'' (no se incluye en la cadena: se usa al extraer datos)\\
+    Resultados (O)   & Reducción del tiempo total de espera y mejora del flujo vehicular.
+                     & ``waiting time'', delay*, ``queue length'', ``travel time'', ``traffic efficiency''\\
+    Contexto (C)     & Simulación en SUMO con datos reales de flujo vehicular.
+                     & SUMO, simulation, ``real traffic data'', ``real-world traffic'', ``traffic flow*''\\
+    \bottomrule
+  \end{tabularx}
+\end{frame}
+
+\begin{frame}{1. Preguntas de investigación y criterios}
+  \begin{block}{Preguntas de investigación de la RSL}
+    \footnotesize
+    \begin{description}[RQ1]
+      \item[RQ1] ¿Qué algoritmos de aprendizaje por refuerzo multi-agente y qué mecanismos de
+        coordinación entre intersecciones se han propuesto para el control semafórico urbano?
+      \item[RQ2] ¿Cómo se modelan el estado, las acciones y la recompensa de cada agente, y qué
+        datos de flujo vehicular (sintéticos o reales) se usan para construir los escenarios?
+      \item[RQ3] ¿Cómo se evalúan estos sistemas (simulador, red vial, métricas de espera, demora
+        y cola) y qué mejoras reportan frente al control de tiempos fijos?
+    \end{description}
+  \end{block}
+  \begin{columns}[t]
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{Criterios de inclusión}
+        \scriptsize
+        \begin{description}[IC1]
+          \item[IC1] Propone o evalúa un controlador de semáforos para intersecciones viales.
+          \item[IC2] Usa aprendizaje por refuerzo multi-agente o un sistema multi-agente con
+            aprendizaje (2+ intersecciones).
+          \item[IC3] Evalúa en simulación o en campo con al menos una métrica de tráfico
+            (espera, demora, cola, flujo).
+          \item[IC4] 2020--2026, con revisión por pares, en inglés o español.
+        \end{description}
+      \end{exampleblock}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{alertblock}{Criterios de exclusión}
+        \scriptsize
+        \begin{description}[EC1]
+          \item[EC1] Revisiones, \emph{surveys}, editoriales, índices, tablas de contenido,
+            \emph{front matter}, programas de congreso, resúmenes o pósteres.
+          \item[EC2] Control con un solo agente o sin aprendizaje (solo reglas, tiempos fijos u
+            optimización clásica).
+          \item[EC3] Fuera de dominio: tráfico de redes de datos, ferrocarril, conducción
+            autónoma o enrutamiento sin control semafórico.
+          \item[EC4] Duplicado o versión previa de otro estudio.
+        \end{description}
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =====================================================================
+%  SECCIÓN 2
+% =====================================================================
+\section{2. Sinónimos y cadena}
+
+\begin{frame}{2. Tabla de sinónimos}
+  \footnotesize
+  \renewcommand{\arraystretch}{1.6}
+  \begin{tabularx}{\textwidth}{>{\bfseries}p{2.8cm} p{3.2cm} X c}
+    \toprule
+    Bloque & Pregunta guía & Sinónimos (unidos con \texttt{OR}) & IEEE Thesaurus\\
+    \midrule
+    \textcolor{uBlue}{1. Tecnología} & ¿Con qué se construye? &
+      multi-agent reinforcement learning, multiagent reinforcement learning, multi-agent deep
+      reinforcement learning, MARL, multi-agent system*, multiagent system* & sí\\
+    \textcolor{uGreen}{2. Aplicación} & ¿Para qué sirve? &
+      traffic signal*, traffic light*, signalized intersection*, road traffic control & sí\\
+    \textcolor{uOrange}{3. Datos de tráfico} & ¿Qué información usa? &
+      SUMO, traffic flow*, real traffic data, real-world traffic, road traffic & sí\\
+    \textcolor{uLight}{4. Inv.\ tecnológica} & ¿Se construyó y validó? &
+      simulation, evaluation, validation, waiting time, delay*, queue length, travel time,
+      throughput & sí\\
+    \bottomrule
+  \end{tabularx}
+
+  \vspace{6pt}
+  {\scriptsize Descriptores del IEEE Thesaurus [1] encontrados: \emph{Multi-agent systems}
+  (bloque 1), \emph{Road traffic control} (bloque 2), \emph{Road traffic} (bloque 3) y
+  \emph{Simulation} (bloque 4). \emph{Traffic signal}, \emph{SUMO} y \emph{waiting time} se usan
+  como términos libres.}
+\end{frame}
+
+\begin{frame}{2. Cadena de búsqueda final}
+  \begin{block}{Cadena genérica (versión v2)}
+    \cadena{("multi-agent reinforcement learning" OR "multiagent reinforcement learning" OR
+    "multi-agent deep reinforcement learning" OR MARL OR "multi-agent system*" OR "multiagent
+    system*") AND ("traffic signal*" OR "traffic light*" OR "signalized intersection*" OR "road
+    traffic control") AND (SUMO OR "traffic flow*" OR "real traffic data" OR "real-world
+    traffic" OR "road traffic") AND (simulation OR evaluation OR validation OR "waiting time" OR
+    delay* OR "queue length" OR "travel time" OR throughput)}
+  \end{block}
+  \begin{columns}[t]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Adaptación a \nombreFuenteA}
+        \cadenachica{("multi-agent reinforcement learning" OR "multiagent reinforcement
+        learning" OR "multi-agent deep reinforcement learning" OR MARL OR "multi-agent system" OR
+        "multi-agent systems" OR "multiagent system" OR "multiagent systems") AND ("traffic
+        signal" OR "traffic signals" OR "traffic light" OR "traffic lights" OR "signalized
+        intersection" OR "signalized intersections" OR "road traffic control") AND (SUMO OR
+        "traffic flow" OR "traffic flows" OR "real traffic data" OR "real-world traffic" OR "road
+        traffic") AND (simulation OR evaluation OR validation OR "waiting time" OR delay* OR
+        "queue length" OR "travel time" OR throughput)\\[2pt]
+        {\rmfamily Scholarly Works. Filtros: 2020--2026; journal article y conference
+        proceedings article; editor IEEE, Elsevier BV, ACM e IET; acceso abierto. Lens no tiene
+        filtro de idioma: se aplica con IC4.}}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Adaptación a \nombreFuenteB}
+        \cadenachica{TITLE-ABS-KEY ( ( "multi-agent reinforcement learning" OR "multiagent
+        reinforcement learning" OR "multi-agent deep reinforcement learning" OR marl OR
+        "multi-agent system*" OR "multiagent system*" ) AND ( "traffic signal*" OR "traffic
+        light*" OR "signalized intersection*" OR "road traffic control" ) AND ( sumo OR "traffic
+        flow*" OR "real traffic data" OR "real-world traffic" OR "road traffic" ) AND (
+        simulation OR evaluation OR validation OR "waiting time" OR delay* OR "queue length" OR
+        "travel time" OR throughput ) )\\[2pt]
+        {\rmfamily Filtros (panel \emph{Refine}): 2020--2026; Article; Computer Science;
+        English, Spanish.}}
+      \end{block}
+    \end{column}
+  \end{columns}
+  {\scriptsize \textbf{Cambios entre versiones y por qué:} v1 = cadena original del caso
+  (2 bloques, sin filtros): {\ttfamily\tiny ("traffic signal control" OR "traffic light control")
+  AND ("multi-agent reinforcement learning" OR "multi-agent system" OR MARL)}. v2 añade variantes,
+  descriptores del IEEE Thesaurus y los bloques 3--4 del PICOC; en Lens.org, frases sin comodín.
+  La primera ejecución en Lens se hizo por error en \emph{Patents} y se repitió en
+  \emph{Scholarly Works}.}
+\end{frame}
+
+% =====================================================================
+%  SECCIÓN 3
+% =====================================================================
+\section{3. Registro de búsqueda}
+
+\begin{frame}{3. Registro de la búsqueda}
+  \footnotesize
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabularx}{\textwidth}{>{\bfseries}l l l X r}
+    \toprule
+    Fuente & Fecha & Versión & Filtros aplicados & Resultados\\
+    \midrule
+    \nombreFuenteA & 2026-12-06 & v1 & Ninguno & \nFuenteAvUno\\
+    \nombreFuenteA & 2026-12-07 & v2 & 2020--2026; journal y conference article; acceso abierto & \nFuenteAvDos\\
+    \nombreFuenteA & 2026-12-07 & v2 & Lo anterior + editor: IEEE, Elsevier BV, ACM, IET (exportado) & \nFuenteA\\
+    \nombreFuenteB & 2026-12-06 & v2 & TITLE-ABS-KEY; 2020--2026; Article; Computer Science; en, es & \nFuenteB\\
+    \midrule
+    \multicolumn{4}{l}{\textbf{Total exportado a Mendeley (versión final: \nFuenteA{} + \nFuenteB)}} & \textbf{\nExportados}\\
+    \bottomrule
+  \end{tabularx}
+
+  \vspace{4pt}
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}
+      \centering
+      \includegraphics[width=\linewidth,height=3.1cm,keepaspectratio]{ResultadosLensORG.png}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \centering
+      \includegraphics[width=\linewidth,height=3.1cm,keepaspectratio]{ResultadosScopus.png}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =====================================================================
+%  SECCIÓN 4
+% =====================================================================
+\section{4. Mendeley}
+
+\begin{frame}{4. Gestión de referencias en Mendeley}
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}
+      \scriptsize
+      \renewcommand{\arraystretch}{1.25}
+      \begin{tabular}{>{\bfseries}l r}
+        \toprule
+        Concepto & Registros\\
+        \midrule
+        Importados de \nombreFuenteA{} (de \nFuenteA{} exportados) & \nImportLens\\
+        Importados de \nombreFuenteB & \nFuenteB\\
+        Total importados & \nImportados\\
+        Duplicados combinados (mismo DOI) & $-$\nDuplicados\\
+        \midrule
+        \textbf{Únicos (colección B27-Unicos)} & \textbf{\nUnicos}\\
+        Duplicado adicional detectado en Rayyan & $-$\nDupRayyan\\
+        \textbf{Registros disponibles para el cribado} & \textbf{\nCribables}\\
+        \bottomrule
+      \end{tabular}
+
+      \vspace{5pt}
+      \textbf{Colecciones:} B27-Lens, B27-Scopus y B27-Unicos (grupo de la asignatura).\\
+      \textbf{Criterio de duplicado:} mismo DOI; sin DOI, título + primer autor + año.\\
+      \textbf{Archivo exportado:} \texttt{B27-Unicos.ris}.\\[3pt]
+      \textbf{Nota:} \nNoImport{} registros de Lens (52 de congreso y 5 de revista) no entraron a
+      Mendeley: no reconoció el tipo \texttt{CPAPER} del RIS. Ninguno estaba en Scopus, así que
+      no figuran en B27-Unicos. El duplicado de Rayyan tenía el mismo DOI escrito con distinta
+      capitalización (Lens en minúsculas, Scopus en mayúsculas).
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \centering
+      \includegraphics[width=\linewidth,height=5.4cm,keepaspectratio]{Mendeley.png}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{4. Duplicados entre fuentes}
+  \begin{columns}[c]
+    \begin{column}{0.52\textwidth}
+      \centering
+      \begin{tikzpicture}
+        % radios proporcionales a la raíz del número de registros importados
+        \fill[uTeal!35] (0,0) circle (1.9cm);
+        \fill[uOrange!35] (2.55,-0.3) circle (1.33cm);
+        \begin{scope}
+          \clip (0,0) circle (1.9cm);
+          \fill[uGray!45] (2.55,-0.3) circle (1.33cm);
+        \end{scope}
+        \node[text=uTeal,font=\small] at (0,2.2) {\nombreFuenteA{} (\nImportLens)};
+        \node[text=uOrange,font=\small] at (2.9,1.35) {\nombreFuenteB{} (\nFuenteB)};
+        \node[text=uTeal!80!black,font=\Large\bfseries] at (-0.35,0) {\nSoloLens};
+        \node[font=\normalsize\bfseries] at (1.6,-0.22) {\nDuplicados};
+        \node[text=uOrange!85!black,font=\Large\bfseries] at (2.95,-0.3) {\nSoloScopus};
+        \node[font=\small,align=center] at (1.1,-2.45)
+          {\nImportados{} importados $-$ \nDuplicados{} duplicados\\ $=$ \textbf{\nUnicos{} únicos}};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \begin{block}{Cómo se lee}
+        \footnotesize
+        \begin{itemize}
+          \item \nSoloLens{} registros solo en \nombreFuenteA{}, \nSoloScopus{} solo en
+            \nombreFuenteB{} y \nDuplicados{} en ambas (mismo DOI), que Mendeley combinó.
+          \item En Rayyan apareció \nDupRayyan{} duplicado más (mismo DOI con distinta
+            capitalización): el solapamiento real es de \nSolapeReal{} y quedan \nCribables{}
+            registros para el cribado.
+          \item Los \nNoImport{} registros de \nombreFuenteA{} que Mendeley no importó no están
+            en el diagrama.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =====================================================================
+%  SECCIÓN 5
+% =====================================================================
+\section{5. Cribado}
+
+\begin{frame}{5. Cribado de título y resumen en Rayyan (revisor único)}
+  \begin{columns}[c]
+    \begin{column}{0.46\textwidth}
+      \footnotesize
+      Muestra de \nCribados{} registros (8\,\%) de los \nCribables{} disponibles, generada con
+      la función \emph{Samples} de Rayyan [2].
+
+      \vspace{4pt}
+      \renewcommand{\arraystretch}{1.3}
+      \begin{tabular}{>{\bfseries}l r}
+        \toprule
+        Decisión & Registros\\
+        \midrule
+        Include & \nIncluidos\\
+        Maybe & \nTalvez\\
+        Exclude & \nExcluidos\\
+        \midrule
+        \textbf{Total cribado} & \textbf{\nCribados}\\
+        \bottomrule
+      \end{tabular}
+
+      \vspace{2pt}
+      \graficoCribado
+    \end{column}
+    \begin{column}{0.52\textwidth}
+      \begin{block}{¿Por qué no hay kappa de Cohen?}
+        \footnotesize
+        El kappa mide el acuerdo entre dos revisores que deciden por separado
+        [3]. En este trabajo individual hubo un solo revisor, así que el acuerdo
+        no se puede calcular.
+      \end{block}
+      \begin{exampleblock}{Cómo se redujo el sesgo de un solo revisor}
+        \footnotesize
+        \begin{itemize}
+          \item Criterios IC1--IC4 y EC1--EC4 cargados en Rayyan antes de cribar.
+          \item Muestra generada por Rayyan, no los primeros por título (ahí salían solo índices).
+          \item Ante la duda, \emph{Maybe}: se decide con el texto completo.
+          \item Cada exclusión quedó etiquetada con su criterio en Rayyan.
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{5. Exclusiones, casos dudosos y evidencia}
+  \begin{columns}[c]
+    \begin{column}{0.6\textwidth}
+      \tiny
+      \renewcommand{\arraystretch}{1.12}
+      \begin{tabularx}{\linewidth}{X c p{1.9cm}}
+        \toprule
+        \textbf{Registro (título corto, año)} & \textbf{Decisión} & \textbf{Criterio}\\
+        \midrule
+        MARL for VANET aerial base-stations (2021) & Exclude & EC3\\
+        Contention window selection in vehicular networks (2026) & Exclude & EC3\\
+        Curriculum learning for autonomous driving (2022) & Exclude & EC3\\
+        Depthwise convolution for multi-agent communication (2024) & Exclude & EC3\\
+        Generative AI for autonomous driving (2026) & Exclude & EC3\\
+        Guest editorial: Software Defined Internet of Vehicles (2021) & Exclude & EC3\\
+        Heter-Sim: heterogeneous multi-agent simulation (2021) & Exclude & EC3\\
+        Ultrafine particle concentrations across urban Europe (2023) & Exclude & EC3\\
+        Model-driven development in agent-based modeling (2020) & Exclude & EC3\\
+        Reinforcement learning on graphs: a survey (2023) & Exclude & EC3\\
+        Ecological cruising control for connected EVs (2024) & Exclude & EC3\\
+        Scanning the Issue, IEEE T-ITS (2020) & Exclude & EC1\\
+        Scanning the Issue, IEEE T-ITS (2022) & Exclude & EC1\\
+        2023 Index IEEE Trans.\ Intelligent Vehicles (2023) & Exclude & EC1\\
+        \midrule
+        Heterogeneous AVs at intersections with graph MARL (2026) & Maybe & ¿el aporte es el control semafórico?\\
+        Urban traffic generator for SUMO with federated learning (2025) & Maybe & ¿controla semáforos o solo genera demanda?\\
+        \bottomrule
+      \end{tabularx}
+
+      \vspace{3pt}
+      {\tiny EC1: revisiones, editoriales, índices y similares. EC3: fuera de dominio (sin control
+      semafórico).}
+    \end{column}
+    \begin{column}{0.38\textwidth}
+      \centering
+      \includegraphics[width=\linewidth,height=6cm,keepaspectratio]{Rayyan_cribado.png}\\[2pt]
+      {\tiny Rayyan: \nCribados{} registros cribados, modo ciego desactivado.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =====================================================================
+%  SECCIÓN 6
+% =====================================================================
+\section{6. Hallazgos y reflexión}
+
+\begin{frame}{6. Primeros hallazgos}
+  \begin{block}{Tres estudios incluidos más relevantes (formato IEEE)}
+    \scriptsize
+    \begin{enumerate}
+      \item[{[4]}] J. Shang \emph{et al.}, ``Graph-based cooperation multiagent reinforcement
+        learning for intelligent traffic signal control,'' \emph{IEEE Internet Things J.}, vol.~12,
+        no.~10, pp.~14362--14374, 2025, doi: 10.1109/JIOT.2025.3525640.
+      \item[{[5]}] R. Zhao \emph{et al.}, ``TrafSeqFormer: Sequence modeling with multiagent
+        reinforcement learning for adaptive traffic signal control,'' \emph{IEEE Internet Things J.},
+        vol.~13, no.~3, pp.~4602--4615, 2026, doi: 10.1109/JIOT.2025.3633873.
+      \item[{[6]}] H. Wang, H. Chen, Q. Wu, C. Ma, and Y. Li, ``Multi-intersection traffic
+        optimisation: A benchmark dataset and a strong baseline,'' \emph{IEEE Open J. Intell.
+        Transp. Syst.}, vol.~3, pp.~126--136, 2022, doi: 10.1109/OJITS.2021.3126126.
+    \end{enumerate}
+    \vspace{-2pt}
+    {\tiny Los tres cumplen IC1--IC4: controlan semáforos de varias intersecciones con aprendizaje
+    por refuerzo, se evalúan con métricas de tráfico y son de 2022--2026. [4] mide tiempo de espera,
+    [5] usa datos reales de Pekín, Hangzhou y Jinan, y [6] simula en SUMO con datos reales.}
+  \end{block}
+  \begin{columns}[t]
+    \begin{column}{0.5\textwidth}
+      \begin{block}{¿Qué dicen sobre la RQ3 (evaluación)?}
+        \scriptsize
+        Según los resúmenes de los 14 incluidos, se evalúa en simuladores (CityFlow [4], SUMO [6],
+        Vissim) con redes sintéticas y reales, y se mide demora, longitud de cola, tiempo de espera,
+        tiempo de viaje, paradas y \emph{throughput}. Las mejoras se reportan frente a otros
+        controladores, sobre todo MARL: desde 1.5--4.3\,\% de demora (AVW-QMIX, Vissim) hasta
+        73.7\,\% de demora y 27\,\% de cola con datos reales [5]. Como el caso B27 no fija una meta
+        numérica, la reducción frente a tiempos fijos tendrá que medirse en el propio experimento.
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Posible vacío de investigación}
+        \scriptsize
+        Ningún resumen de la muestra compara de forma explícita con semáforos de tiempo fijo, que
+        es la comparación del caso. Las ciudades con datos reales que se nombran son grandes
+        (Pekín, Hangzhou, Jinan) u Ottawa; ninguna se presenta como ciudad mediana. Solo un estudio de control semafórico
+        de la muestra usa SUMO [6]. Falta evidencia de MARL en SUMO con datos reales de una ciudad
+        mediana frente a tiempos fijos.
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{6. Reflexión}
+  \scriptsize
+  \begin{columns}[t]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{¿Qué ajusté y por qué?}
+        Pasé de la cadena del caso (v1, dos bloques) a una de cuatro bloques derivada del PICOC
+        (v2), con variantes de escritura y descriptores del IEEE Thesaurus. Repetí la búsqueda de
+        Lens en \emph{Scholarly Works}, porque la primera se ejecutó en \emph{Patents}. En Rayyan
+        usé una muestra de 30 generada con \emph{Samples} y precisé el EC1 (índices, tablas de contenido,
+        \emph{front matter}).
+      \end{block}
+      \begin{block}{¿Qué fue lo más difícil?}
+        Que los números cuadraran entre herramientas: Mendeley no importó los artículos de
+        congreso del RIS de Lens, no unió duplicados con el DOI escrito en mayúsculas y minúsculas,
+        y Rayyan marcó como duplicados títulos genéricos como ``Scanning the Issue''. También
+        decidir solo con título y resumen, sin un segundo revisor.
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Amenazas a la validez de la búsqueda}
+        Un solo revisor (sin medida de acuerdo); solo dos fuentes; en Lens, filtros de acceso
+        abierto y de editor (IEEE, Elsevier, ACM, IET) que dejan fuera otros trabajos; \nNoImport{}
+        registros de Lens sin importar; en Scopus, solo \emph{Computer Science}; cribado piloto de
+        30 registros; solo inglés y español, 2020--2026.
+      \end{block}
+      \begin{block}{Siguiente paso}
+        Importar los \nNoImport{} registros faltantes y quitar los filtros de editor y acceso
+        abierto; cribar todos los registros únicos; texto completo y \emph{snowballing} [7];
+        evaluar calidad y extraer datos por RQ [9]; sintetizar y reportar con PRISMA 2020 [8].
+        Sumar IEEE Xplore como tercera fuente.
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{Referencias}
+  \scriptsize
+  \begin{enumerate}
+    \item[{[1]}] IEEE, \emph{IEEE Thesaurus}, ver.~1.06, Jul. 2026.
+    \item[{[2]}] M. Ouzzani, H. Hammady, Z. Fedorowicz, and A. Elmagarmid, ``Rayyan---a web and
+      mobile app for systematic reviews,'' \emph{Syst. Rev.}, vol.~5, Art. no.~210, 2016.
+    \item[{[3]}] J. R. Landis and G. G. Koch, ``The measurement of observer agreement for
+      categorical data,'' \emph{Biometrics}, vol.~33, no.~1, pp.~159--174, 1977.
+    \item[{[4]}] J. Shang \emph{et al.}, ``Graph-based cooperation multiagent reinforcement
+      learning for intelligent traffic signal control,'' \emph{IEEE Internet Things J.}, vol.~12,
+      no.~10, pp.~14362--14374, 2025, doi: 10.1109/JIOT.2025.3525640.
+    \item[{[5]}] R. Zhao \emph{et al.}, ``TrafSeqFormer: Sequence modeling with multiagent
+      reinforcement learning for adaptive traffic signal control,'' \emph{IEEE Internet Things J.},
+      vol.~13, no.~3, pp.~4602--4615, 2026, doi: 10.1109/JIOT.2025.3633873.
+    \item[{[6]}] H. Wang, H. Chen, Q. Wu, C. Ma, and Y. Li, ``Multi-intersection traffic
+      optimisation: A benchmark dataset and a strong baseline,'' \emph{IEEE Open J. Intell.
+      Transp. Syst.}, vol.~3, pp.~126--136, 2022, doi: 10.1109/OJITS.2021.3126126.
+    \item[{[7]}] C. Wohlin, ``Guidelines for snowballing in systematic literature studies and a
+      replication in software engineering,'' in \emph{Proc. 18th Int. Conf. Eval. Assessment
+      Softw. Eng. (EASE)}, 2014.
+    \item[{[8]}] M. J. Page \emph{et al.}, ``The PRISMA 2020 statement: An updated guideline for
+      reporting systematic reviews,'' \emph{BMJ}, vol.~372, Art. no.~n71, 2021.
+    \item[{[9]}] B. Kitchenham and S. Charters, ``Guidelines for performing systematic literature
+      reviews in software engineering,'' Keele Univ., Keele, U.K., Tech. Rep. EBSE-2007-01, 2007.
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{Declaración de uso de IA y lista de entrega}
+  \begin{columns}[t]
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Declaración de uso de IA}
+        \footnotesize
+        Claude (Anthropic), modelo Claude Opus 5.5, se usó en la redacción preliminar del PICOC,
+        las RQ, los criterios, la tabla de sinónimos y las cadenas para Lens.org y Scopus; en el
+        conteo de registros y duplicados de los archivos RIS y del CSV de Rayyan; en la redacción de
+        los hallazgos a partir de los resúmenes; y en la edición del código \LaTeX. Las decisiones
+        de búsqueda y cribado las tomó el autor, que revisó todos los textos.
+      \end{block}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+            \begin{exampleblock}{Antes de entregar}
+        \footnotesize
+        \providecommand{\marcado}{\rlap{$\square$}\raisebox{0.3ex}{\hspace{0.15em}\tiny\ding{51}}}
+        \begin{itemize}
+          \item[\marcado] No queda texto en \textcolor{uRed}{[rojo]}.
+          \item[\marcado] Números escritos en la sección ``DATOS''.
+          \item[\marcado] Cadenas copiadas tal como se ejecutaron.
+          \item[\marcado] Capturas reales (Lens.org, Scopus, Mendeley, Rayyan).
+          \item[\marcado] PDF + \texttt{B27-Unicos.ris} subidos al EVA.
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\end{document}
+        
