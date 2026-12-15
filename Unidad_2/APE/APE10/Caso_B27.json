@@ -1,0 +1,50 @@
+{
+  "estudiante": "Yaguana Anthony",
+  "caso": "B27",
+  "n_invitados": 180,
+  "tasa_respuesta": 0.8,
+  "filtros": [
+    "¿Tiene 18 años o más?",
+    "¿Conduce un vehículo motorizado en la ciudad de Loja?",
+    "¿En el último mes ha cruzado en su vehículo intersecciones con semáforo de la ciudad?"
+  ],
+  "perfil": [
+    {"id": "edad", "etiqueta": "Edad", "opciones": ["18-29", "30-44", "45-59", "60 o más"], "pesos": [34, 33, 23, 10]},
+    {"id": "vehiculo", "etiqueta": "Vehículo", "opciones": ["Automóvil particular", "Taxi", "Motocicleta", "Bus o pesado", "Otro"], "pesos": [55, 15, 20, 6, 4]},
+    {"id": "frecuencia", "etiqueta": "Conduce", "opciones": ["Todos los días", "3 a 5 días por semana", "1 a 2 días por semana", "Menos de 1 día por semana"], "pesos": [52, 28, 14, 6]}
+  ],
+  "multiple": {
+    "id": "franjas",
+    "opciones": ["Mañana (ingreso)", "Mediodía", "Tarde (salida)", "Noche", "Fines de semana", "Otra"],
+    "probabilidades": [0.62, 0.48, 0.66, 0.12, 0.15, 0.05]
+  },
+  "dimensiones": [
+    {"codigo": "ESP", "nombre": "Espera percibida en semáforos", "media": 3.8, "items": [
+      "En mis recorridos habituales espero demasiado tiempo en los semáforos.",
+      "Con frecuencia me detengo en varios semáforos seguidos de una misma vía.",
+      "A menudo tengo luz roja aunque en la calle transversal no hay vehículos."
+    ]},
+    {"codigo": "UTIL", "nombre": "Utilidad percibida", "media": 3.9, "items": [
+      "Este sistema reduciría el tiempo que espero en los semáforos.",
+      "Este sistema haría más fluido el tránsito en las horas pico.",
+      "Con este sistema me detendría menos veces en un mismo recorrido.",
+      "Sería útil que el sistema se adapte cuando una vía se congestiona."
+    ]},
+    {"codigo": "CONF", "nombre": "Confianza y privacidad", "media": 3.0, "inversos": [3], "items": [
+      "Confiaría en semáforos que deciden solos la duración del verde.",
+      "Aceptaría que se cuenten vehículos con cámaras si no se registran placas ni rostros.",
+      "Me preocupa que las cámaras de los semáforos se usen para vigilar a los conductores."
+    ]},
+    {"codigo": "ACEP", "nombre": "Aceptación de la implementación", "media": 3.7, "items": [
+      "Estaría de acuerdo con que se pruebe este sistema en las intersecciones más congestionadas de Loja.",
+      "Apoyaría que este sistema reemplace a los semáforos actuales si se demuestra que reduce la espera.",
+      "Me gustaría que las vías que uso a diario tengan este sistema."
+    ]}
+  ],
+  "relacion": {"x": "UTIL", "y": "ACEP", "fuerza": 0.6},
+  "abierta": {
+    "pregunta": "¿Qué intersección de la ciudad de Loja le hace esperar más en el semáforo? Indique las calles o una referencia.",
+    "temas": ["Centro de la ciudad", "Avenidas de ingreso y salida", "Cerca de centros educativos", "Cerca de mercados y comercios", "Ninguna o no sabe"],
+    "pesos": [34, 26, 18, 12, 10]
+  }
+}

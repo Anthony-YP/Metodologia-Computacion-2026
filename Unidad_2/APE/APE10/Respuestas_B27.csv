@@ -1,0 +1,145 @@
+id,consentimiento,filtro1,filtro2,filtro3,edad,vehiculo,frecuencia,franjas,ESP1,ESP2,ESP3,UTIL1,UTIL2,UTIL3,UTIL4,CONF1,CONF2,CONF3,ACEP1,ACEP2,ACEP3,atencion,tema_abierta
+P001,si,si,si,si,60 o más,Automóvil particular,3 a 5 días por semana,Mañana (ingreso);Tarde (salida),4,5,5,4,3,5,5,2,1,5,4,4,5,2,Ninguna o no sabe
+P002,si,si,si,si,18-29,Automóvil particular,Todos los días,Mañana (ingreso);Mediodía,4,3,,5,5,5,5,5,3,2,4,5,5,2,Ninguna o no sabe
+P003,si,si,si,si,45-59,Automóvil particular,Todos los días,Mañana (ingreso);Mediodía;Fines de semana,3,3,3,5,5,5,5,5,4,1,5,4,3,2,Centro de la ciudad
+P004,si,si,si,si,30-44,Automóvil particular,3 a 5 días por semana,Mañana (ingreso);Tarde (salida);Fines de semana,3,4,4,3,3,2,2,5,3,1,3,3,3,2,Cerca de mercados y comercios
+P005,si,si,si,si,30-44,Automóvil particular,Todos los días,Mañana (ingreso);Tarde (salida),3,3,3,5,,5,4,4,4,2,2,4,2,2,Avenidas de ingreso y salida
+P006,si,si,no,,,,,,,,,,,,,,,,,,,,
+P007,si,si,si,si,60 o más,Taxi,3 a 5 días por semana,Mañana (ingreso);Tarde (salida),4,5,4,5,4,5,5,4,4,3,5,5,5,2,Cerca de centros educativos
+P008,si,si,si,si,30-44,Automóvil particular,Todos los días,Mañana (ingreso);Mediodía,5,4,5,4,4,3,3,3,2,2,4,4,4,2,Cerca de centros educativos
+P009,si,si,si,si,30-44,Automóvil particular,3 a 5 días por semana,Mañana (ingreso);Tarde (salida),4,3,2,5,5,5,5,4,3,3,5,5,4,2,Cerca de centros educativos
+P010,si,si,si,si,18-29,Motocicleta,Todos los días,Mediodía;Tarde (salida),3,5,4,4,5,4,5,4,4,1,5,3,4,2,Avenidas de ingreso y salida
+P011,si,si,si,no,,,,,,,,,,,,,,,,,,,
+P012,si,si,si,si,18-29,Automóvil particular,3 a 5 días por semana,Mañana (ingreso);Mediodía;Noche,3,3,3,5,4,5,5,3,2,3,4,4,3,2,Avenidas de ingreso y salida
+P013,si,si,si,si,45-59,Automóvil particular,1 a 2 días por semana,Mañana (ingreso);Mediodía;Tarde (salida);Fines de semana,4,4,4,4,4,3,4,5,4,2,4,3,3,2,Cerca de centros educativos
+P014,si,si,si,si,30-44,Bus o pesado,Todos los días,Mediodía;Otra,4,2,4,3,3,3,3,3,2,2,2,3,3,2,Cerca de centros educativos
+P015,si,si,si,si,30-44,Automóvil particular,Menos de 1 día por semana,Tarde (salida),4,5,5,4,3,3,4,5,5,1,3,3,2,2,Cerca de centros educativos
+P016,si,si,si,si,45-59,Automóvil particular,1 a 2 días por semana,Mañana (ingreso),4,4,4,3,2,3,3,2,2,4,3,4,4,2,Centro de la ciudad
+P017,si,si,si,si,30-44,Automóvil particular,3 a 5 días por semana,Tarde (salida);Fines de semana,4,2,3,4,4,3,4,4,4,3,3,4,4,2,Centro de la ciudad
+P018,si,si,si,si,18-29,Automóvil particular,1 a 2 días por semana,Mañana (ingreso);Fines de semana,3,2,3,3,4,,,,,,,,,,
+P019,si,si,si,no,,,,,,,,,,,,,,,,,,,
+P020,si,si,si,si,30-44,Motocicleta,Todos los días,Mañana (ingreso);Tarde (salida),4,3,4,3,3,4,4,2,3,3,5,4,4,2,Avenidas de ingreso y salida
+P021,si,si,si,si,18-29,Otro,Todos los días,Mañana (ingreso);Mediodía,5,4,4,4,5,5,5,3,3,3,,4,4,2,Centro de la ciudad
+P022,si,si,si,si,60 o más,Motocicleta,Todos los días,Tarde (salida),5,5,5,5,5,5,4,4,4,2,3,3,3,2,Centro de la ciudad
+P023,si,si,si,si,45-59,Taxi,Todos los días,Mañana (ingreso);Mediodía,5,4,4,4,3,3,2,2,3,4,3,3,4,2,Avenidas de ingreso y salida
+P024,si,si,si,si,45-59,Automóvil particular,Menos de 1 día por semana,Mañana (ingreso),3,4,4,,,,,,,,,,,,
+P025,si,si,si,si,30-44,Automóvil particular,Todos los días,Mañana (ingreso);Noche,5,5,5,5,3,4,5,5,4,2,5,3,4,2,Cerca de mercados y comercios
+P026,si,si,si,si,18-29,Bus o pesado,Todos los días,Mañana (ingreso);Tarde (salida),4,5,5,4,,,,,,,,,,,
+P027,si,si,si,si,30-44,Automóvil particular,Todos los días,Mañana (ingreso);Mediodía;Tarde (salida),4,4,3,4,2,4,3,3,2,4,3,4,3,2,Cerca de centros educativos
+P028,no,,,,,,,,,,,,,,,,,,,,,,
+P029,si,si,si,si,30-44,Taxi,Todos los días,Mañana (ingreso);Noche,5,4,4,5,4,3,4,4,4,2,5,4,5,2,Centro de la ciudad
+P030,si,si,si,si,45-59,Motocicleta,3 a 5 días por semana,Mañana (ingreso),3,3,3,4,3,3,4,1,3,4,4,4,4,2,Cerca de mercados y comercios
+P031,si,si,si,si,60 o más,Taxi,3 a 5 días por semana,Mañana (ingreso);Mediodía;Tarde (salida),1,1,2,2,1,4,2,1,2,5,5,3,2,2,Centro de la ciudad
+P032,si,si,si,si,18-29,Automóvil particular,Todos los días,Tarde (salida),1,2,3,5,4,3,5,2,3,4,5,5,5,2,Centro de la ciudad
+P033,si,si,si,si,60 o más,Automóvil particular,3 a 5 días por semana,Mediodía;Tarde (salida),4,4,5,4,3,3,4,2,3,2,4,5,5,2,Cerca de centros educativos
+P034,si,si,si,si,60 o más,Motocicleta,Todos los días,Mañana (ingreso);Tarde (salida);Noche,3,3,3,3,3,3,3,3,3,3,3,3,3,3,Cerca de centros educativos
+P035,si,si,si,si,45-59,Automóvil particular,Menos de 1 día por semana,Tarde (salida),5,5,5,4,3,3,4,5,4,2,5,5,5,2,Cerca de centros educativos
+P036,si,si,si,si,30-44,Automóvil particular,Todos los días,Mañana (ingreso),4,3,5,4,4,4,4,4,2,3,4,3,3,2,Centro de la ciudad
+P037,si,si,si,si,45-59,Automóvil particular,Todos los días,Mañana (ingreso);Tarde (salida),4,2,3,5,5,,,,,,,,,,
+P038,si,si,si,si,18-29,Bus o pesado,1 a 2 días por semana,Mañana (ingreso),2,4,4,4,3,4,4,3,4,2,3,5,4,2,Ninguna o no sabe
+P039,si,si,si,si,18-29,Automóvil particular,Todos los días,Mañana (ingreso);Mediodía;Tarde (salida),3,3,3,3,4,5,5,4,2,4,,2,2,2,Cerca de centros educativos
+P040,si,si,si,si,18-29,Taxi,Todos los días,Mañana (ingreso);Tarde (salida),4,4,4,4,4,4,4,4,4,3,4,3,5,2,Centro de la ciudad
+P041,si,si,si,si,45-59,Taxi,Todos los días,Mañana (ingreso);Tarde (salida),3,4,3,5,5,5,4,1,4,4,4,3,4,2,Cerca de centros educativos
+P042,si,si,si,si,45-59,Automóvil particular,Todos los días,Mañana (ingreso);Tarde (salida),5,5,5,4,4,3,4,4,3,3,4,5,5,2,Centro de la ciudad
+P043,no,,,,,,,,,,,,,,,,,,,,,,
+P044,si,si,si,si,18-29,Automóvil particular,Todos los días,Mediodía,4,5,5,5,3,4,4,4,5,2,2,4,3,2,Cerca de centros educativos
+P045,si,si,si,si,18-29,Automóvil particular,3 a 5 días por semana,Mediodía;Tarde (salida),5,5,5,5,4,4,5,4,4,2,5,5,5,2,Cerca de centros educativos
+P046,si,si,si,si,18-29,Motocicleta,3 a 5 días por semana,Mañana (ingreso);Mediodía;Tarde (salida);Noche,3,5,3,3,3,3,2,3,3,3,2,3,1,2,Cerca de centros educativos
+P047,si,si,si,si,45-59,Bus o pesado,Todos los días,Mañana (ingreso);Tarde (salida);Noche,3,3,3,4,4,4,5,4,5,2,4,5,5,2,Avenidas de ingreso y salida
+P048,no,,,,,,,,,,,,,,,,,,,,,,
+P049,si,si,si,si,45-59,Automóvil particular,Todos los días,Mediodía,4,5,3,5,5,5,4,3,3,3,5,5,5,2,Centro de la ciudad
+P050,si,si,si,si,18-29,Motocicleta,3 a 5 días por semana,Tarde (salida);Noche,3,3,2,5,4,5,5,4,4,2,4,5,4,2,Cerca de mercados y comercios
+P051,si,si,si,si,30-44,Automóvil particular,Todos los días,Mañana (ingreso);Mediodía;Tarde (salida),5,5,4,3,3,5,4,1,3,2,3,4,3,2,Avenidas de ingreso y salida
+P052,si,si,si,si,30-44,Automóvil particular,Todos los días,Mañana (ingreso);Mediodía;Fines de semana,4,4,5,4,3,4,5,4,3,3,5,5,5,2,Cerca de centros educativos
+P053,si,si,si,si,30-44,Taxi,Todos los días,Mañana (ingreso);Tarde (salida);Noche;Fines de semana,4,4,4,5,5,5,5,3,4,3,2,3,4,2,Centro de la ciudad
+P054,no,,,,,,,,,,,,,,,,,,,,,,
+P055,si,si,si,si,45-59,Automóvil particular,Todos los días,Mañana (ingreso),3,3,3,3,3,3,3,4,3,2,4,3,3,2,Centro de la ciudad
+P056,si,si,si,si,60 o más,Taxi,3 a 5 días por semana,Mediodía,4,3,3,4,5,4,4,3,3,3,3,3,4,2,Avenidas de ingreso y salida
+P057,si,si,si,si,30-44,Otro,1 a 2 días por semana,Tarde (salida),4,4,4,4,3,4,4,2,2,4,3,4,4,2,Centro de la ciudad
+P058,si,si,si,si,45-59,Automóvil particular,Todos los días,Mañana (ingreso);Tarde (salida),4,4,3,3,2,2,3,3,3,3,2,2,1,2,Centro de la ciudad
+P059,si,si,si,si,18-29,Automóvil particular,Todos los días,Mañana (ingreso);Tarde (salida);Noche,4,3,4,5,5,4,5,3,3,2,4,3,4,2,Centro de la ciudad
+P060,si,si,si,si,30-44,Automóvil particular,Todos los días,Mañana (ingreso);Tarde (salida),4,5,4,4,4,4,4,5,5,2,5,4,5,2,Centro de la ciudad
+P061,si,si,si,si,30-44,Automóvil particular,Todos los días,Mañana (ingreso);Tarde (salida),3,4,4,2,3,3,4,4,4,2,4,3,4,2,Centro de la ciudad
+P062,si,si,si,si,18-29,Motocicleta,3 a 5 días por semana,Mañana (ingreso);Tarde (salida);Noche,4,3,3,3,1,3,2,,2,3,2,3,1,2,Centro de la ciudad
+P063,si,si,si,si,60 o más,Bus o pesado,Todos los días,Tarde (salida),2,2,4,3,5,4,4,2,3,3,2,1,2,2,Centro de la ciudad
+P064,si,si,si,si,45-59,Automóvil particular,Todos los días,Mediodía;Tarde (salida),3,2,3,5,5,5,5,2,2,4,5,4,5,2,Cerca de centros educativos
+P065,si,si,si,si,18-29,Bus o pesado,3 a 5 días por semana,Mañana (ingreso);Tarde (salida),4,5,5,4,3,4,4,4,5,3,5,4,3,2,Avenidas de ingreso y salida
+P066,si,si,si,si,60 o más,Automóvil particular,Todos los días,Tarde (salida),3,3,4,5,4,5,5,3,4,1,5,5,5,2,Centro de la ciudad
+P067,si,si,si,si,18-29,Automóvil particular,1 a 2 días por semana,Mañana (ingreso),4,5,5,2,3,1,1,3,2,4,4,5,4,2,Avenidas de ingreso y salida
+P068,si,si,si,si,18-29,Motocicleta,Todos los días,Mañana (ingreso);Mediodía;Tarde (salida);Otra,5,3,3,3,1,2,2,2,1,4,1,1,1,2,Cerca de centros educativos
+P069,si,si,si,si,18-29,Motocicleta,Todos los días,Mañana (ingreso);Fines de semana,3,4,4,5,4,4,4,3,3,4,3,4,4,2,Cerca de mercados y comercios
+P070,si,si,si,si,18-29,Automóvil particular,Todos los días,Mañana (ingreso);Otra,4,3,5,2,3,3,3,3,3,3,4,4,4,2,Cerca de mercados y comercios
+P071,si,si,si,si,30-44,Automóvil particular,Todos los días,Mañana (ingreso);Mediodía;Tarde (salida),4,5,4,5,5,5,4,2,1,3,3,3,3,2,Ninguna o no sabe
+P072,si,si,si,si,30-44,Taxi,3 a 5 días por semana,Tarde (salida),4,4,5,5,4,4,5,2,2,4,5,4,4,2,Ninguna o no sabe
+P073,si,si,si,si,18-29,Motocicleta,1 a 2 días por semana,Mañana (ingreso);Tarde (salida);Fines de semana,3,3,4,4,4,4,4,1,2,5,5,5,4,2,Cerca de mercados y comercios
+P074,si,si,si,si,45-59,Automóvil particular,3 a 5 días por semana,Tarde (salida),3,4,1,5,5,5,5,3,2,2,4,4,3,2,Centro de la ciudad
+P075,si,si,si,si,30-44,Automóvil particular,Todos los días,Mediodía;Tarde (salida);Fines de semana,2,3,4,5,4,3,4,2,3,4,4,5,3,2,Avenidas de ingreso y salida
+P076,si,si,si,si,45-59,Taxi,3 a 5 días por semana,Mañana (ingreso);Otra,3,4,4,3,2,2,3,4,3,2,4,5,4,2,Centro de la ciudad
+P077,si,si,si,si,45-59,Automóvil particular,Todos los días,Mañana (ingreso);Mediodía,2,1,3,3,4,3,4,4,3,2,3,3,3,2,Centro de la ciudad
+P078,si,si,si,si,30-44,Automóvil particular,3 a 5 días por semana,Mediodía;Tarde (salida),5,5,5,4,3,3,4,5,3,2,2,3,2,2,Avenidas de ingreso y salida
+P079,si,si,si,si,45-59,Automóvil particular,Menos de 1 día por semana,Tarde (salida);Noche,3,4,4,3,3,4,4,3,4,1,4,4,3,2,Centro de la ciudad
+P080,no,,,,,,,,,,,,,,,,,,,,,,
+P081,si,si,si,si,30-44,Automóvil particular,Todos los días,Mañana (ingreso);Mediodía;Fines de semana,4,4,3,4,4,5,4,2,2,5,5,4,4,2,Centro de la ciudad
+P082,si,si,si,si,18-29,Automóvil particular,Todos los días,Mañana (ingreso);Mediodía;Tarde (salida);Noche,3,2,2,4,3,4,4,3,5,3,2,3,2,2,Cerca de mercados y comercios
+P083,si,si,si,si,45-59,Bus o pesado,Todos los días,Mañana (ingreso);Tarde (salida),4,3,3,3,2,4,3,3,3,2,3,3,4,2,Avenidas de ingreso y salida
+P084,si,si,si,si,45-59,Automóvil particular,Todos los días,Mañana (ingreso);Tarde (salida),4,,3,3,3,4,4,3,2,4,4,4,5,2,Cerca de centros educativos
+P085,si,si,si,no,,,,,,,,,,,,,,,,,,,
+P086,si,si,si,si,60 o más,Motocicleta,3 a 5 días por semana,Mañana (ingreso);Fines de semana,4,4,5,,,,,,,,,,,,
+P087,si,si,no,,,,,,,,,,,,,,,,,,,,
+P088,si,si,si,si,18-29,Automóvil particular,3 a 5 días por semana,Mañana (ingreso);Mediodía;Tarde (salida),4,4,3,1,1,1,2,3,2,4,1,1,1,2,Centro de la ciudad
+P089,si,si,si,si,60 o más,Motocicleta,Todos los días,Tarde (salida),3,1,2,3,3,3,,4,3,2,3,4,3,2,Avenidas de ingreso y salida
+P090,si,si,si,si,45-59,Motocicleta,Todos los días,Mañana (ingreso);Tarde (salida),4,5,4,3,3,3,3,4,4,2,5,5,3,2,Centro de la ciudad
+P091,si,si,si,si,18-29,Otro,Todos los días,Mañana (ingreso);Tarde (salida),5,5,3,3,4,3,3,2,2,4,2,3,4,2,Centro de la ciudad
+P092,si,si,si,si,45-59,Automóvil particular,Todos los días,Tarde (salida),4,4,,,5,4,5,3,4,3,5,5,3,2,Ninguna o no sabe
+P093,si,si,si,si,18-29,Automóvil particular,Todos los días,Mediodía,2,1,2,4,4,5,4,1,3,5,5,5,5,2,Avenidas de ingreso y salida
+P094,si,si,si,si,45-59,Automóvil particular,1 a 2 días por semana,Mañana (ingreso);Mediodía,3,3,3,3,3,3,3,3,3,3,3,3,3,3,Centro de la ciudad
+P095,si,si,si,si,30-44,Automóvil particular,1 a 2 días por semana,Mañana (ingreso);Mediodía;Tarde (salida),1,2,2,2,3,1,2,4,2,3,3,2,4,2,Ninguna o no sabe
+P096,si,si,si,si,18-29,Otro,Todos los días,Mediodía;Tarde (salida),5,5,5,4,4,4,5,2,2,4,5,5,5,2,Ninguna o no sabe
+P097,si,si,si,si,30-44,Motocicleta,Todos los días,Mediodía,3,3,5,5,4,5,5,4,4,2,4,4,4,2,Avenidas de ingreso y salida
+P098,si,si,si,si,60 o más,Otro,Todos los días,Mañana (ingreso);Mediodía;Tarde (salida),3,5,5,4,5,4,4,4,4,2,5,4,5,2,Avenidas de ingreso y salida
+P099,si,si,si,si,18-29,Automóvil particular,Todos los días,Mediodía;Tarde (salida),3,3,4,3,4,4,3,3,3,3,3,3,5,2,Ninguna o no sabe
+P100,si,si,si,si,30-44,Taxi,Menos de 1 día por semana,Mediodía;Tarde (salida);Fines de semana,4,5,3,3,4,3,3,5,5,2,4,4,2,2,Cerca de centros educativos
+P101,si,si,si,si,45-59,Automóvil particular,3 a 5 días por semana,Mañana (ingreso),2,1,1,3,5,3,3,4,3,2,3,3,3,2,Centro de la ciudad
+P102,si,si,si,si,30-44,Automóvil particular,Todos los días,Mediodía;Tarde (salida),4,3,3,5,5,5,5,3,2,4,3,5,4,2,Cerca de centros educativos
+P103,si,si,si,si,60 o más,Automóvil particular,Todos los días,Mañana (ingreso);Mediodía;Tarde (salida),4,4,4,5,4,4,5,3,3,4,4,4,5,2,Cerca de mercados y comercios
+P104,si,si,si,si,45-59,Motocicleta,1 a 2 días por semana,Mañana (ingreso);Mediodía;Tarde (salida);Otra,3,3,3,3,3,,,3,3,4,2,2,2,2,Centro de la ciudad
+P105,si,si,si,si,45-59,Automóvil particular,Todos los días,Mañana (ingreso);Mediodía;Tarde (salida);Fines de semana,5,5,5,4,3,3,5,4,4,2,3,4,3,2,Avenidas de ingreso y salida
+P106,si,si,si,si,45-59,Automóvil particular,1 a 2 días por semana,Mañana (ingreso);Tarde (salida);Noche,3,2,3,3,4,4,4,3,3,3,3,3,3,2,Cerca de mercados y comercios
+P107,si,si,si,si,60 o más,Automóvil particular,Todos los días,Mañana (ingreso);Fines de semana,3,4,4,5,4,3,4,1,2,5,5,5,5,2,Cerca de centros educativos
+P108,si,si,si,si,18-29,Automóvil particular,Menos de 1 día por semana,Mañana (ingreso);Mediodía,4,5,4,5,3,3,4,2,4,2,3,3,4,2,Centro de la ciudad
+P109,si,si,si,si,30-44,Automóvil particular,3 a 5 días por semana,Tarde (salida),4,3,4,3,2,3,2,3,3,3,3,4,4,2,Cerca de mercados y comercios
+P110,si,si,si,si,30-44,Automóvil particular,1 a 2 días por semana,Mañana (ingreso);Mediodía;Noche,5,5,5,3,3,4,3,3,3,3,3,4,4,2,Centro de la ciudad
+P111,si,si,si,si,18-29,Otro,Todos los días,Mañana (ingreso);Mediodía;Tarde (salida);Fines de semana,5,5,5,4,4,4,3,4,4,3,4,4,4,2,Centro de la ciudad
+P112,no,,,,,,,,,,,,,,,,,,,,,,
+P113,si,si,si,si,18-29,Motocicleta,Todos los días,Mañana (ingreso);Fines de semana,4,4,3,3,3,5,4,3,3,2,4,4,4,2,Cerca de centros educativos
+P114,si,si,si,si,18-29,Automóvil particular,Todos los días,Mañana (ingreso);Tarde (salida),2,3,3,3,1,,2,1,1,4,2,2,2,2,Avenidas de ingreso y salida
+P115,si,si,si,si,60 o más,Automóvil particular,Todos los días,Mañana (ingreso);Tarde (salida),4,4,5,5,5,5,5,3,2,3,3,2,3,2,Centro de la ciudad
+P116,si,si,si,si,60 o más,Automóvil particular,3 a 5 días por semana,Mañana (ingreso);Mediodía;Tarde (salida),5,5,5,4,4,4,4,2,2,3,2,3,3,2,Avenidas de ingreso y salida
+P117,si,si,si,si,45-59,Automóvil particular,Menos de 1 día por semana,Mañana (ingreso);Tarde (salida),4,3,3,4,4,4,3,2,1,5,2,2,3,2,Centro de la ciudad
+P118,si,si,si,si,18-29,Bus o pesado,Todos los días,Mediodía,3,4,4,3,4,3,3,3,4,3,2,1,2,2,Avenidas de ingreso y salida
+P119,si,si,si,si,18-29,Automóvil particular,Todos los días,Mañana (ingreso);Mediodía;Tarde (salida);Fines de semana,5,5,5,5,5,5,5,5,5,5,5,5,5,5,Avenidas de ingreso y salida
+P120,si,si,si,si,30-44,Motocicleta,Todos los días,Mañana (ingreso);Mediodía;Tarde (salida),4,4,3,3,3,4,3,3,2,3,3,4,3,2,Cerca de centros educativos
+P121,si,si,si,si,60 o más,Taxi,3 a 5 días por semana,Fines de semana,5,4,3,5,5,5,5,3,5,3,2,3,4,2,Avenidas de ingreso y salida
+P122,si,si,si,si,30-44,Automóvil particular,Todos los días,Mediodía,5,5,5,3,2,3,3,2,3,5,3,4,3,2,Avenidas de ingreso y salida
+P123,si,si,si,si,30-44,Taxi,Todos los días,Mañana (ingreso);Mediodía;Tarde (salida);Noche,4,5,5,4,4,4,3,5,5,1,5,5,5,2,Avenidas de ingreso y salida
+P124,si,si,si,si,60 o más,Automóvil particular,Todos los días,Mañana (ingreso);Tarde (salida);Otra,4,3,3,4,3,4,5,5,2,1,3,4,5,2,Avenidas de ingreso y salida
+P125,si,si,si,si,18-29,Automóvil particular,3 a 5 días por semana,Mañana (ingreso);Mediodía;Tarde (salida),5,5,5,5,5,5,5,3,3,4,3,4,4,2,Avenidas de ingreso y salida
+P126,si,si,si,si,60 o más,Automóvil particular,Todos los días,Mañana (ingreso);Fines de semana,4,5,4,4,,3,3,4,3,2,3,2,3,2,Centro de la ciudad
+P127,si,si,si,si,30-44,Taxi,1 a 2 días por semana,Mañana (ingreso);Mediodía,5,5,5,5,5,5,5,5,5,5,5,5,5,5,Cerca de mercados y comercios
+P128,si,si,si,si,18-29,Automóvil particular,3 a 5 días por semana,Mediodía;Tarde (salida),5,5,4,1,2,3,2,2,3,2,3,4,3,2,Avenidas de ingreso y salida
+P129,si,si,si,si,60 o más,Automóvil particular,Todos los días,Mañana (ingreso);Mediodía;Tarde (salida),3,3,2,2,2,2,3,3,4,2,3,3,3,2,Avenidas de ingreso y salida
+P130,si,si,si,si,30-44,Automóvil particular,3 a 5 días por semana,Mediodía;Noche,3,3,4,4,4,4,4,3,3,2,5,4,5,2,Cerca de mercados y comercios
+P131,si,si,si,si,30-44,Automóvil particular,3 a 5 días por semana,Mediodía,5,5,5,5,5,5,5,4,4,2,5,5,5,2,Avenidas de ingreso y salida
+P132,si,si,si,si,18-29,Automóvil particular,1 a 2 días por semana,Mañana (ingreso);Tarde (salida),3,4,3,4,5,3,4,3,3,3,4,4,3,2,Cerca de mercados y comercios
+P133,si,si,si,si,18-29,Taxi,1 a 2 días por semana,Mañana (ingreso);Mediodía,3,4,3,2,3,3,3,1,2,4,2,4,3,2,Cerca de mercados y comercios
+P134,si,si,si,si,18-29,Automóvil particular,Todos los días,Mañana (ingreso);Mediodía;Tarde (salida),3,3,4,,,,,,,,,,,,
+P135,si,si,si,si,30-44,Automóvil particular,Todos los días,Mañana (ingreso);Mediodía;Tarde (salida),4,3,3,4,4,4,3,2,3,3,3,2,3,2,Centro de la ciudad
+P136,si,si,si,si,60 o más,Automóvil particular,Todos los días,Tarde (salida);Noche;Fines de semana,4,5,3,4,4,5,4,3,3,2,4,3,4,2,Centro de la ciudad
+P137,si,si,si,si,18-29,Automóvil particular,1 a 2 días por semana,Mañana (ingreso),3,4,5,4,4,4,4,2,1,4,5,4,2,2,Cerca de centros educativos
+P138,si,si,si,si,18-29,Motocicleta,Todos los días,Mañana (ingreso);Mediodía;Fines de semana,5,5,5,3,3,4,3,4,3,2,2,4,4,2,Cerca de centros educativos
+P139,si,si,si,si,30-44,Automóvil particular,3 a 5 días por semana,Mediodía;Tarde (salida);Noche,4,4,3,4,4,4,3,2,2,4,3,4,4,2,Avenidas de ingreso y salida
+P140,si,si,si,si,60 o más,Bus o pesado,Todos los días,Mañana (ingreso);Mediodía;Tarde (salida),4,5,4,3,4,4,4,3,4,1,4,5,5,2,Avenidas de ingreso y salida
+P141,si,si,si,si,30-44,Automóvil particular,1 a 2 días por semana,Mañana (ingreso);Tarde (salida),5,3,3,3,3,3,2,4,4,1,2,1,2,2,Avenidas de ingreso y salida
+P142,si,si,si,si,30-44,Automóvil particular,Todos los días,Mediodía;Fines de semana,4,3,3,3,3,4,3,2,3,5,3,3,2,2,Ninguna o no sabe
+P143,si,si,si,si,60 o más,Taxi,3 a 5 días por semana,Mañana (ingreso);Tarde (salida),5,5,5,5,4,5,3,2,4,3,3,3,4,2,Centro de la ciudad
+P144,si,si,si,si,18-29,Motocicleta,Todos los días,Mañana (ingreso);Tarde (salida),4,4,5,4,3,3,4,4,4,2,5,5,5,2,Avenidas de ingreso y salida
